@@ -199,3 +199,17 @@ document.querySelectorAll('.toggle').forEach(function (t) {
   document.addEventListener('pointerup', function () { down = false; resize(); });
   document.documentElement.addEventListener('mouseleave', function () { dot.classList.remove('show'); started = false; });
 })();
+
+// One picture of three phones becomes three separate phones, so they can move on their own
+document.querySelectorAll('img[data-phones]').forEach(function (im) {
+  var c = im.dataset.phones.split(','), a = +c[0], b = +c[1], box = document.createElement('span');
+  box.className = 'phones ' + im.className;
+  im.parentNode.insertBefore(box, im);
+  im.removeAttribute('class');
+  [[0, 100 - a], [a, 100 - b], [b, 0]].forEach(function (cut, i) {
+    var el = i ? im.cloneNode() : im;
+    if (i) el.alt = '';
+    el.style.clipPath = 'inset(-20% ' + cut[1] + '% -20% ' + cut[0] + '%)';
+    box.appendChild(el);
+  });
+});
