@@ -274,12 +274,14 @@ footer a{text-decoration:none} footer a:hover{color:var(--blue)}
 .watch:hover{background:var(--blue);border-color:var(--blue);color:#fff}.watch:hover .play{background:#fff;color:var(--blue)}
 .p-img{display:block}
 
-/* blue dot cursor (mouse only, never on touch screens) */
-.dot-cursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .2s;will-change:transform}
+/* blue blob cursor (mouse only, never on touch screens) */
+.dot-cursor{position:fixed;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:9999;pointer-events:none;opacity:0;transition:opacity .2s;will-change:transform}
 .dot-cursor.show{opacity:1}
-.dot-cursor i{display:block;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #fff;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
-.dot-cursor.link i{transform:scale(2.2);background:rgba(43,59,230,.35);box-shadow:0 0 0 1px #fff,0 0 0 2px var(--blue)}
-.dot-cursor.down i{transform:scale(.75)}
-html.has-dot,html.has-dot *{cursor:none!important}
+.dot-cursor path{fill:var(--blue);transition:fill .2s ease,fill-opacity .2s ease}
+.dot-cursor.link path{fill-opacity:.4}
+.dot-cursor.on-dark path{fill:#7482ff}
+.dot-cursor.on-blue path{fill:#fff}
+/* see-through image first: some browsers keep drawing the arrow with plain "none" */
+html.has-dot,html.has-dot *,html.has-dot *::before,html.has-dot *::after{cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAEklEQVR4XmNgGAWjYBSMAggAAAQQAAFmwWQLAAAAAElFTkSuQmCC) 0 0,none!important}
 html.has-dot video{cursor:auto!important}
-@media (prefers-reduced-motion:reduce){.dot-cursor,.dot-cursor i{transition:none}}
+@media (prefers-reduced-motion:reduce){.dot-cursor,.dot-cursor path{transition:none}}

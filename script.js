@@ -89,23 +89,113 @@ document.querySelectorAll('.toggle').forEach(function (t) {
   setInterval(function () { k = (k + 1) % N; place(false); }, 2400);
 })();
 
-// Blue dot cursor: replaces the mouse arrow, grows over anything clickable
+// Blob cursor: a soft blue drop that replaces the mouse arrow. It stretches and moulds as it's dragged, then wobbles back to round
 (function () {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  var dot = document.createElement('div');
-  dot.className = 'dot-cursor';
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS = 'http://www.w3.org/2000/svg';
+  var dot = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+  dot.setAttribute('class', 'dot-cursor');
   dot.setAttribute('aria-hidden', 'true');
-  dot.appendChild(document.createElement('i'));
+  dot.appendChild(path);
   document.body.appendChild(dot);
+  document.documentElement.classList.add('has-dot'); // hide the real arrow from the start
+
+  var N = 20, STEP = 1 / 120, pts = [];
+  for (var i = 0; i < N; i++) {
+    var a = i / N * Math.PI * 2;
+    pts.push({ a: a, ux: Math.cos(a), uy: Math.sin(a), x: 0, y: 0, vx: 0, vy: 0 });
+  }
+  var mx = 0, my = 0, px = 0, py = 0, started = false;
+  var size = 13, sizeV = 0, sizeTo = 13, over = false, down = false;
+  var running = false, last = 0, acc = 0, time = 0, lastT = null;
+
+  function isDark(el) {
+    for (; el && el.nodeType === 1; el = el.parentElement) {
+      var c = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+      if (c && (c.length < 4 || +c[3] > 0.5)) return c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 < 70;
+    }
+    return false;
+  }
+
+  function drag(dx, dy) {
+    // the front of the drop keeps up with the mouse, the back gets left behind, unevenly
+    var d = Math.hypot(dx, dy);
+    if (!d) return;
+    var nx = dx / d, ny = dy / d, max = size * 2.1;
+    pts.forEach(function (p) {
+      var back = (1 - (p.ux * nx + p.uy * ny)) / 2;
+      var lumpy = 1 + 0.4 * Math.sin(p.a * 2 + time * 3.1) + 0.3 * Math.sin(p.a * 3 - time * 4.3);
+      var give = Math.min(0.95, (0.05 + 0.75 * back * back) * lumpy);
+      p.x -= dx * give; p.y -= dy * give;
+      var l = Math.hypot(p.x, p.y), m = max * (0.3 + 0.7 * back);
+      if (l > m) { p.x *= m / l; p.y *= m / l; }
+    });
+  }
+  function step() {
+    time += STEP;
+    var ax = [], ay = [];
+    pts.forEach(function (p, i) {
+      var q = pts[(i + 1) % N], r = pts[(i + N - 1) % N];
+      ax[i] = -230 * p.x - 12 * p.vx + 2200 * ((q.x + r.x) / 2 - p.x);
+      ay[i] = -230 * p.y - 12 * p.vy + 2200 * ((q.y + r.y) / 2 - p.y);
+    });
+    pts.forEach(function (p, i) {
+      p.vx += ax[i] * STEP; p.vy += ay[i] * STEP;
+      p.x += p.vx * STEP; p.y += p.vy * STEP;
+    });
+    sizeV += ((sizeTo - size) * 260 - sizeV * 20) * STEP;
+    size += sizeV * STEP;
+  }
+  function draw() {
+    var P = pts.map(function (p, i) { // averaged with its neighbours so it never goes spiky
+      var q = pts[(i + 1) % N], r = pts[(i + N - 1) % N];
+      return [p.ux * size + (p.x * 2 + q.x + r.x) / 4, p.uy * size + (p.y * 2 + q.y + r.y) / 4];
+    });
+    var d = '';
+    for (var i = 0; i < N; i++) {
+      var a = P[i], b = P[(i + 1) % N];
+      var m = ((a[0] + b[0]) / 2).toFixed(2) + ' ' + ((a[1] + b[1]) / 2).toFixed(2);
+      if (!i) { var z = P[N - 1]; d = 'M' + ((z[0] + a[0]) / 2).toFixed(2) + ' ' + ((z[1] + a[1]) / 2).toFixed(2); }
+      d += 'Q' + a[0].toFixed(2) + ' ' + a[1].toFixed(2) + ' ' + m;
+    }
+    path.setAttribute('d', d + 'Z');
+    dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+  }
+  function frame(now) {
+    acc += Math.min(0.05, (now - last) / 1000); last = now;
+    if (!still) drag(mx - px, my - py);
+    px = mx; py = my;
+    while (acc >= STEP) { step(); acc -= STEP; }
+    draw();
+    var busy = Math.abs(sizeTo - size) + Math.abs(sizeV) > 0.05 || pts.some(function (p) {
+      return Math.abs(p.x) + Math.abs(p.y) > 0.05 || Math.abs(p.vx) + Math.abs(p.vy) > 0.5;
+    });
+    if (busy) requestAnimationFrame(frame); else running = false;
+  }
+  function wake() {
+    if (running) return;
+    running = true; last = performance.now(); requestAnimationFrame(frame);
+  }
+  function resize() { sizeTo = (over ? 24 : 13) * (down ? 0.75 : 1); wake(); }
+
   document.addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse') return;
-    document.documentElement.classList.add('has-dot');
     var t = e.target.closest ? e.target : document.body;
-    dot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+    mx = e.clientX; my = e.clientY;
+    if (!started) { px = mx; py = my; started = true; }
+    over = !!t.closest('a,button,.c-stage');
     dot.classList.toggle('show', !t.closest('video'));
-    dot.classList.toggle('link', !!t.closest('a,button,.c-stage'));
+    dot.classList.toggle('link', over);
+    if (t !== lastT) {
+      lastT = t;
+      var blue = !!t.closest('.btn,.watch');
+      dot.classList.toggle('on-blue', blue);           // these buttons turn blue on hover
+      dot.classList.toggle('on-dark', !blue && isDark(t)); // lighter blue so it doesn't get lost
+    }
+    resize();
   });
-  document.addEventListener('pointerdown', function () { dot.classList.add('down'); });
-  document.addEventListener('pointerup', function () { dot.classList.remove('down'); });
-  document.documentElement.addEventListener('mouseleave', function () { dot.classList.remove('show'); });
+  document.addEventListener('pointerdown', function () { down = true; resize(); });
+  document.addEventListener('pointerup', function () { down = false; resize(); });
+  document.documentElement.addEventListener('mouseleave', function () { dot.classList.remove('show'); started = false; });
 })();
