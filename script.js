@@ -86,7 +86,7 @@ document.querySelectorAll('.toggle').forEach(function (t) {
   }
   place(true);
   if (still) return;
-  setInterval(function () { k = (k + 1) % N; place(false); }, 2400);
+  setInterval(function () { k = (k + 1) % N; place(false); }, 1400);
 })();
 
 // Blob cursor: a soft blue drop that replaces the mouse arrow. It stretches and moulds as it's dragged, then wobbles back to round
@@ -185,7 +185,7 @@ document.querySelectorAll('.toggle').forEach(function (t) {
     mx = e.clientX; my = e.clientY;
     if (!started) { px = mx; py = my; started = true; }
     over = !!t.closest('a,button,.c-stage');
-    dot.classList.toggle('show', !t.closest('video'));
+    dot.classList.add('show');
     dot.classList.toggle('link', over);
     if (t !== lastT) {
       lastT = t;
@@ -197,6 +197,10 @@ document.querySelectorAll('.toggle').forEach(function (t) {
   });
   document.addEventListener('pointerdown', function () { down = true; resize(); });
   document.addEventListener('pointerup', function () { down = false; resize(); });
+  // browsers can bring the arrow back after a click, a scroll or switching windows, so ask for the empty cursor again
+  function hideArrow() { var r = document.documentElement; r.classList.toggle('dot-b'); }
+  ['pointerdown', 'pointerup', 'scroll', 'focus', 'pageshow'].forEach(function (n) { var t; addEventListener(n, function () { clearTimeout(t); t = setTimeout(hideArrow, 60); }, { passive: true }); });
+  document.documentElement.addEventListener('mouseenter', hideArrow);
   document.documentElement.addEventListener('mouseleave', function () { dot.classList.remove('show'); started = false; });
 })();
 
@@ -213,3 +217,33 @@ document.querySelectorAll('img[data-phones]').forEach(function (im) {
     box.appendChild(el);
   });
 });
+
+// Project text waits behind its picture, then slides out just before the whole picture is on screen
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var items = [].map.call(document.querySelectorAll('.project'), function (p) {
+    var o = { box: p, pic: p.querySelector('.p-img'), text: p.querySelector(':scope > div:not(.p-img)') };
+    p.addEventListener('focusin', function () { p.classList.remove('tucked'); });
+    return o;
+  });
+  function measure() {
+    items.forEach(function (o) {
+      var away = o.box.offsetWidth - o.pic.offsetWidth; // text plus the gap
+      o.box.style.setProperty('--tuck', (o.box.classList.contains('flip') ? away : -away) + 'px');
+    });
+  }
+  function check() {
+    items.forEach(function (o) {
+      var r = o.box.getBoundingClientRect(), h = o.pic.offsetHeight, one = innerWidth <= 820;
+      var top = one ? r.top : r.top + (r.height - h) / 2;
+      var go = one ? top + h + Math.min(150, o.text.offsetHeight * .5) < innerHeight : top + h * .85 < innerHeight;
+      if (go) o.box.classList.remove('tucked');
+      else if (top > innerHeight) o.box.classList.add('tucked'); // back below the screen: hide it again
+    });
+  }
+  measure();
+  items.forEach(function (o) { o.box.classList.add('tucked'); });
+  requestAnimationFrame(function () { items.forEach(function (o) { o.box.classList.add('slides'); }); check(); });
+  addEventListener('scroll', check, { passive: true });
+  addEventListener('resize', function () { measure(); check(); });
+})();
