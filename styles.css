@@ -273,3 +273,13 @@ footer a{text-decoration:none} footer a:hover{color:var(--blue)}
 .watch .play{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:10px;padding-left:2px}
 .watch:hover{background:var(--blue);border-color:var(--blue);color:#fff}.watch:hover .play{background:#fff;color:var(--blue)}
 .p-img{display:block}
+
+/* blue dot cursor (mouse only, never on touch screens) */
+.dot-cursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .2s;will-change:transform}
+.dot-cursor.show{opacity:1}
+.dot-cursor i{display:block;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #fff;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.dot-cursor.link i{transform:scale(2.2);background:rgba(43,59,230,.35);box-shadow:0 0 0 1px #fff,0 0 0 2px var(--blue)}
+.dot-cursor.down i{transform:scale(.75)}
+html.has-dot,html.has-dot *{cursor:none!important}
+html.has-dot video{cursor:auto!important}
+@media (prefers-reduced-motion:reduce){.dot-cursor,.dot-cursor i{transition:none}}

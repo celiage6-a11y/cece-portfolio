@@ -88,3 +88,24 @@ document.querySelectorAll('.toggle').forEach(function (t) {
   if (still) return;
   setInterval(function () { k = (k + 1) % N; place(false); }, 2400);
 })();
+
+// Blue dot cursor: replaces the mouse arrow, grows over anything clickable
+(function () {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var dot = document.createElement('div');
+  dot.className = 'dot-cursor';
+  dot.setAttribute('aria-hidden', 'true');
+  dot.appendChild(document.createElement('i'));
+  document.body.appendChild(dot);
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    document.documentElement.classList.add('has-dot');
+    var t = e.target.closest ? e.target : document.body;
+    dot.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+    dot.classList.toggle('show', !t.closest('video'));
+    dot.classList.toggle('link', !!t.closest('a,button,.c-stage'));
+  });
+  document.addEventListener('pointerdown', function () { dot.classList.add('down'); });
+  document.addEventListener('pointerup', function () { dot.classList.remove('down'); });
+  document.documentElement.addEventListener('mouseleave', function () { dot.classList.remove('show'); });
+})();
