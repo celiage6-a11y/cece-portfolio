@@ -6,7 +6,6 @@ body{background:var(--bg);color:var(--ink)}
 .p-img .view{background:var(--ink);color:#0b0b0c}
 .skills span{background:#161c4d;color:var(--ink)}
 .btn.dark{background:var(--ink);color:#0b0b0c}
-.name,.greet{letter-spacing:-.045em}
 .h-section,.work h2,.about h2,.email,.p-title,.next-card b{letter-spacing:-.03em}
 .name .p{color:var(--ink)}
 .wheel .w.on{background:linear-gradient(110deg,var(--ink) 0 38%,#5b6cff 46%,#b9c2ff 50%,#5b6cff 54%,var(--ink) 62% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text}
@@ -22,8 +21,8 @@ body{background:var(--bg);color:var(--ink)}
 /* project pictures stay crisp, with a soft glow behind in each project's own colours */
 .p-img{overflow:visible}
 .p-img img{border-radius:22px}
-.p-img::before{content:"";position:absolute;inset:-3%;z-index:-1;border-radius:60px;filter:blur(60px);opacity:.75;transition:opacity .4s,inset .4s}
-.project:hover .p-img::before{opacity:1;inset:-6%}
+.p-img::before{content:"";position:absolute;inset:-3%;z-index:-1;border-radius:60px;filter:blur(70px);opacity:0;transition:opacity .4s,inset .4s}
+.project:hover .p-img::before{opacity:.35;inset:-4%}
 .p-img:has(img[alt*="Third Space"])::before{background:radial-gradient(circle at 35% 40%,#1f7a72,#0f4a46 60%,#e8b730 100%)}
 .p-img:has(img[alt*="90s"])::before{background:radial-gradient(circle at 50% 50%,#f2c230,#c9821a 70%)}
 .p-img:has(img[alt*="STAKE"])::before{background:radial-gradient(circle at 50% 50%,#ff8a1f,#e8620a 70%)}
@@ -31,8 +30,9 @@ body{background:var(--bg);color:var(--ink)}
 .name .im,.name .cece,.name .b,.name .p{transition:color .45s ease,text-shadow .45s ease}
 .name.egg .im,.name.egg .cece,.name.egg .b,.name.egg .p{color:#ff2fb9;text-shadow:0 0 18px rgba(255,47,185,.65),0 0 60px rgba(255,47,185,.35)}
 /* bigger name and greeting, heavier */
-.name{font-weight:900;font-size:clamp(72px,17vw,250px)}
-.greet{font-weight:900;font-size:clamp(40px,7vw,104px)}
+.name{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(76px,18vw,270px);line-height:.84;letter-spacing:-.025em}
+.greet{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(44px,7.4vw,112px);letter-spacing:-.01em}
+.greet .w{font-style:italic}
 /* smaller, narrower boxes under the name: top left stays put, right side pulled in */
 .hero-foot{align-items:flex-start}
 .intro{font-size:clamp(16px,1.3vw,18px);max-width:400px}
@@ -40,3 +40,6 @@ body{background:var(--bg);color:var(--ink)}
 .facts span{white-space:nowrap}
 /* heavier font spills past the letter box, so give the shiny greeting room on both sides or its last letters get cut */
 .wheel .w{padding:0 .18em 0 .04em;margin-left:-.04em}
+/* stripped back project text */
+.p-title{font-size:clamp(26px,2.3vw,34px);letter-spacing:-.03em;margin-bottom:10px}
+.p-text{font-size:16px;max-width:420px}
