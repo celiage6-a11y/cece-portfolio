@@ -338,14 +338,26 @@ body{background:var(--bg);color:var(--ink)}
 .h-section,.work h2,.about h2,.email,.p-title,.next-card b{letter-spacing:-.03em}
 .name .p{color:var(--ink)}
 .wheel .w.on{background:linear-gradient(110deg,var(--ink) 0 38%,#5b6cff 46%,#b9c2ff 50%,#5b6cff 54%,var(--ink) 62% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text}
-/* aura: two soft blurred glows in the hero. They drift on their own and slowly follow the mouse (aura.js sets --ax --ay --bx --by) */
-.hero-home{position:relative;isolation:isolate;overflow:hidden;--ax:72vw;--ay:8vw;--bx:58vw;--by:22vw}
-.hero-home::before,.hero-home::after{content:"";position:absolute;left:0;top:0;z-index:-1;border-radius:50%;filter:blur(120px);pointer-events:none}
-.hero-home::before{width:58vw;height:58vw;max-width:860px;max-height:860px;translate:calc(var(--ax) - 50%) calc(var(--ay) - 50%);background:radial-gradient(circle at 45% 45%,#2f3fe8 0,#1a22a8 45%,transparent 70%);opacity:calc(.5 * var(--af,1));animation:aura1 18s ease-in-out infinite alternate}
-.hero-home::after{width:38vw;height:38vw;max-width:560px;max-height:560px;translate:calc(var(--bx) - 50%) calc(var(--by) - 50%);background:radial-gradient(circle,#4a2fd6 0,#1f1480 50%,transparent 72%);opacity:calc(.38 * var(--af,1));animation:aura2 22s ease-in-out infinite alternate}
+/* aura: a fixed layer behind the whole page with two soft glows. aura.js moves them after the mouse (slowly) and sets --af: full at the top, faint further down */
+.aura{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;--ax:72vw;--ay:8vw;--bx:58vw;--by:22vw}
+.aura i{position:absolute;left:0;top:0;border-radius:50%;filter:blur(120px)}
+.aura i:first-child{width:58vw;height:58vw;max-width:860px;max-height:860px;translate:calc(var(--ax) - 50%) calc(var(--ay) - 50%);background:radial-gradient(circle at 45% 45%,#2f3fe8 0,#1a22a8 45%,transparent 70%);opacity:calc(.5 * var(--af,1));animation:aura1 18s ease-in-out infinite alternate}
+.aura i:last-child{width:38vw;height:38vw;max-width:560px;max-height:560px;translate:calc(var(--bx) - 50%) calc(var(--by) - 50%);background:radial-gradient(circle,#4a2fd6 0,#1f1480 50%,transparent 72%);opacity:calc(.38 * var(--af,1));animation:aura2 22s ease-in-out infinite alternate}
 @keyframes aura1{to{transform:scale(1.15) rotate(8deg)}}
 @keyframes aura2{to{transform:scale(.88) rotate(-10deg)}}
-@media (prefers-reduced-motion:reduce){.hero-home::before,.hero-home::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.aura i{animation:none}}
+.nav{background:rgba(11,11,12,.7)}
+/* project pictures stay crisp, with a soft glow behind in each project's own colours */
+.p-img{overflow:visible}
+.p-img img{border-radius:22px}
+.p-img::before{content:"";position:absolute;inset:-3%;z-index:-1;border-radius:60px;filter:blur(60px);opacity:.75;transition:opacity .4s,inset .4s}
+.project:hover .p-img::before{opacity:1;inset:-6%}
+.p-img:has(img[alt*="Third Space"])::before{background:radial-gradient(circle at 35% 40%,#1f7a72,#0f4a46 60%,#e8b730 100%)}
+.p-img:has(img[alt*="90s"])::before{background:radial-gradient(circle at 50% 50%,#f2c230,#c9821a 70%)}
+.p-img:has(img[alt*="STAKE"])::before{background:radial-gradient(circle at 50% 50%,#ff8a1f,#e8620a 70%)}
+/* easter egg: hover I'm, then Cece, then Buchanan, in that order, and the name turns pink until you leave Buchanan */
+.name .im,.name .cece,.name .b,.name .p{transition:color .45s ease,text-shadow .45s ease}
+.name.egg .im,.name.egg .cece,.name.egg .b,.name.egg .p{color:#ff2fb9;text-shadow:0 0 18px rgba(255,47,185,.65),0 0 60px rgba(255,47,185,.35)}
 /* bigger name and greeting, heavier */
 .name{font-weight:900;font-size:clamp(72px,17vw,250px)}
 .greet{font-weight:900;font-size:clamp(40px,7vw,104px)}
@@ -354,6 +366,8 @@ body{background:var(--bg);color:var(--ink)}
 .intro{font-size:clamp(16px,1.3vw,18px);max-width:400px}
 .facts{font-size:12px;line-height:1.8}
 .facts span{white-space:nowrap}
+/* heavier font spills past the letter box, so give the shiny greeting room on both sides or its last letters get cut */
+.wheel .w{padding:0 .18em 0 .04em;margin-left:-.04em}
 </style>
 </head>
 <body>
@@ -364,7 +378,7 @@ body{background:var(--bg);color:var(--ink)}
 
 <header class="hero-home"><div class="wrap">
   <p class="greet"><span class="wheel" data-words="Hi,|Hello,|What’s the craic,|What’s up,|Sup,|What’s happening," aria-hidden="true"></span><span class="sr-only">Hi,</span></p>
-  <h1 class="name"><span class="im">I’m </span>Cece<br><span class="b">Buchanan</span><span class="p">.</span></h1>
+  <h1 class="name"><span class="im">I’m </span><span class="cece">Cece</span><br><span class="b">Buchanan</span><span class="p">.</span></h1>
   <div class="hero-foot">
     <p class="intro">Digital Design student who loves understanding the <em>why</em> behind people’s choices, and designing digital experiences they can truly connect with.</p>
     <p class="facts"><span>BDes Digital Design · Ulster University</span><span>Year 2 · Belfast</span><span>UX research · UI design · Branding · UX writing</span></p>
@@ -641,7 +655,7 @@ document.querySelectorAll('.toggle').forEach(function (t) {
     }
     if (marks) {
       marks.word.clear(); marks['word-dark'].clear();
-      var w = words && !dot.classList.contains('on-blue') && wordAt(mx, my);
+      var w = words && !dot.classList.contains('on-blue') && !t.closest('.name.egg') && wordAt(mx, my);
       if (w) marks[dot.classList.contains('on-dark') ? 'word-dark' : 'word'].add(w);
     }
     resize();
@@ -708,21 +722,28 @@ document.querySelectorAll('img[data-phones]').forEach(function (im) {
   addEventListener('resize', function () { measure(); check(); });
 })();
 </script>
-<script>// The hero aura follows the mouse, slowly. The big glow lags a bit, the small one lags more, so it feels soft.
+<script>// The aura: a soft glow fixed behind the whole page. It follows the mouse slowly (the big glow lags, the small one lags more),
+// is full strength at the top and fades to faint once you scroll past the hero.
 (function () {
   var hero = document.querySelector('.hero-home');
-  if (!hero) return;
-  // fade the aura out slowly as you scroll down past the top
+  var box = document.createElement('div'); box.className = 'aura'; box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = '<i></i><i></i>'; document.body.prepend(box);
+  var FAINT = 0.22;
   var fading = false;
-  function fade() { fading = false; var f = 1 - scrollY / (hero.offsetHeight * 0.9); hero.style.setProperty('--af', Math.max(0, Math.min(1, f)).toFixed(3)); }
+  function fade() {
+    fading = false;
+    var h = hero ? hero.offsetHeight : innerHeight, f = 1 - scrollY / (h * 0.9);
+    f = Math.max(0, Math.min(1, f));
+    box.style.setProperty('--af', (FAINT + (1 - FAINT) * f).toFixed(3));
+  }
   addEventListener('scroll', function () { if (!fading) { fading = true; requestAnimationFrame(fade); } }, { passive: true });
   fade();
-  if ( matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
   var vw = innerWidth / 100;
-  var a = { x: 72 * vw, y: 8 * vw }, b = { x: 58 * vw, y: 22 * vw }, to = { x: a.x, y: a.y }, home = { x: a.x, y: a.y }, running = false, last = 0;
+  var home = { x: 72 * vw, y: 8 * vw + 70 }, a = { x: home.x, y: home.y }, b = { x: 58 * vw, y: 22 * vw + 70 }, to = { x: home.x, y: home.y }, running = false, last = 0;
   function set() {
-    hero.style.setProperty('--ax', a.x + 'px'); hero.style.setProperty('--ay', a.y + 'px');
-    hero.style.setProperty('--bx', b.x + 'px'); hero.style.setProperty('--by', b.y + 'px');
+    box.style.setProperty('--ax', a.x + 'px'); box.style.setProperty('--ay', a.y + 'px');
+    box.style.setProperty('--bx', b.x + 'px'); box.style.setProperty('--by', b.y + 'px');
   }
   function frame(t) {
     var dt = Math.min(50, t - last) / 1000; last = t;
@@ -733,15 +754,26 @@ document.querySelectorAll('img[data-phones]').forEach(function (im) {
     if (Math.abs(to.x - a.x) + Math.abs(to.y - a.y) + Math.abs(to.x - 120 - b.x) + Math.abs(to.y + 80 - b.y) > 0.5) requestAnimationFrame(frame); else running = false;
   }
   function go() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
-  addEventListener('pointermove', function (e) {
-    if (e.pointerType !== 'mouse') return;
-    var r = hero.getBoundingClientRect();
-    if (e.clientY > r.bottom) { to.x = home.x; to.y = home.y; } // below the hero: drift back home
-    else { to.x = e.clientX - r.left; to.y = e.clientY - r.top; }
-    go();
-  }, { passive: true });
+  addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; to.x = e.clientX; to.y = e.clientY; go(); }, { passive: true });
   document.documentElement.addEventListener('mouseleave', function () { to.x = home.x; to.y = home.y; go(); });
   set();
+})();
+
+// Easter egg: hover "I'm", then "Cece", then "Buchanan", in that order, and the whole name turns pink.
+// Any other order does nothing. Leaving "Buchanan" turns it back.
+(function () {
+  var name = document.querySelector('.name'); if (!name) return;
+  var order = ['im', 'cece', 'b'], step = 0;
+  order.forEach(function (cls, i) {
+    var el = name.querySelector('.' + cls); if (!el) return;
+    el.addEventListener('mouseenter', function () {
+      if (i === 0) step = 1;
+      else if (i === step) step = i + 1;
+      else step = 0;
+      if (step === 3) name.classList.add('egg');
+    });
+    if (cls === 'b') el.addEventListener('mouseleave', function () { name.classList.remove('egg'); step = 0; });
+  });
 })();
 </script>
 </body>

@@ -1,18 +1,25 @@
-// The hero aura follows the mouse, slowly. The big glow lags a bit, the small one lags more, so it feels soft.
+// The aura: a soft glow fixed behind the whole page. It follows the mouse slowly (the big glow lags, the small one lags more),
+// is full strength at the top and fades to faint once you scroll past the hero.
 (function () {
   var hero = document.querySelector('.hero-home');
-  if (!hero) return;
-  // fade the aura out slowly as you scroll down past the top
+  var box = document.createElement('div'); box.className = 'aura'; box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = '<i></i><i></i>'; document.body.prepend(box);
+  var FAINT = 0.22;
   var fading = false;
-  function fade() { fading = false; var f = 1 - scrollY / (hero.offsetHeight * 0.9); hero.style.setProperty('--af', Math.max(0, Math.min(1, f)).toFixed(3)); }
+  function fade() {
+    fading = false;
+    var h = hero ? hero.offsetHeight : innerHeight, f = 1 - scrollY / (h * 0.9);
+    f = Math.max(0, Math.min(1, f));
+    box.style.setProperty('--af', (FAINT + (1 - FAINT) * f).toFixed(3));
+  }
   addEventListener('scroll', function () { if (!fading) { fading = true; requestAnimationFrame(fade); } }, { passive: true });
   fade();
-  if ( matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
   var vw = innerWidth / 100;
-  var a = { x: 72 * vw, y: 8 * vw }, b = { x: 58 * vw, y: 22 * vw }, to = { x: a.x, y: a.y }, home = { x: a.x, y: a.y }, running = false, last = 0;
+  var home = { x: 72 * vw, y: 8 * vw + 70 }, a = { x: home.x, y: home.y }, b = { x: 58 * vw, y: 22 * vw + 70 }, to = { x: home.x, y: home.y }, running = false, last = 0;
   function set() {
-    hero.style.setProperty('--ax', a.x + 'px'); hero.style.setProperty('--ay', a.y + 'px');
-    hero.style.setProperty('--bx', b.x + 'px'); hero.style.setProperty('--by', b.y + 'px');
+    box.style.setProperty('--ax', a.x + 'px'); box.style.setProperty('--ay', a.y + 'px');
+    box.style.setProperty('--bx', b.x + 'px'); box.style.setProperty('--by', b.y + 'px');
   }
   function frame(t) {
     var dt = Math.min(50, t - last) / 1000; last = t;
@@ -23,13 +30,24 @@
     if (Math.abs(to.x - a.x) + Math.abs(to.y - a.y) + Math.abs(to.x - 120 - b.x) + Math.abs(to.y + 80 - b.y) > 0.5) requestAnimationFrame(frame); else running = false;
   }
   function go() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
-  addEventListener('pointermove', function (e) {
-    if (e.pointerType !== 'mouse') return;
-    var r = hero.getBoundingClientRect();
-    if (e.clientY > r.bottom) { to.x = home.x; to.y = home.y; } // below the hero: drift back home
-    else { to.x = e.clientX - r.left; to.y = e.clientY - r.top; }
-    go();
-  }, { passive: true });
+  addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; to.x = e.clientX; to.y = e.clientY; go(); }, { passive: true });
   document.documentElement.addEventListener('mouseleave', function () { to.x = home.x; to.y = home.y; go(); });
   set();
+})();
+
+// Easter egg: hover "I'm", then "Cece", then "Buchanan", in that order, and the whole name turns pink.
+// Any other order does nothing. Leaving "Buchanan" turns it back.
+(function () {
+  var name = document.querySelector('.name'); if (!name) return;
+  var order = ['im', 'cece', 'b'], step = 0;
+  order.forEach(function (cls, i) {
+    var el = name.querySelector('.' + cls); if (!el) return;
+    el.addEventListener('mouseenter', function () {
+      if (i === 0) step = 1;
+      else if (i === step) step = i + 1;
+      else step = 0;
+      if (step === 3) name.classList.add('egg');
+    });
+    if (cls === 'b') el.addEventListener('mouseleave', function () { name.classList.remove('egg'); step = 0; });
+  });
 })();

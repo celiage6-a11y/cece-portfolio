@@ -208,7 +208,7 @@ document.querySelectorAll('.toggle').forEach(function (t) {
     }
     if (marks) {
       marks.word.clear(); marks['word-dark'].clear();
-      var w = words && !dot.classList.contains('on-blue') && wordAt(mx, my);
+      var w = words && !dot.classList.contains('on-blue') && !t.closest('.name.egg') && wordAt(mx, my);
       if (w) marks[dot.classList.contains('on-dark') ? 'word-dark' : 'word'].add(w);
     }
     resize();
