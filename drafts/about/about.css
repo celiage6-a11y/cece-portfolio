@@ -1,0 +1,38 @@
+/* What I bring: the one you're on gets bigger, and the blue Figma box follows it */
+.about .wrap.bring{display:block;margin-top:clamp(64px,9vw,130px)}
+.bring .label{color:var(--muted)}
+.bring-title{font-family:var(--display);font-weight:800;font-size:clamp(34px,4.6vw,66px);line-height:1.02;letter-spacing:-.05em;max-width:900px;margin-bottom:clamp(44px,5vw,64px)}
+.bring-row{position:relative;display:flex;gap:16px;height:clamp(440px,42vw,560px)}
+.bring-card{flex:1 1 0;min-width:0;transition:flex-grow .7s cubic-bezier(.3,1,.35,1)}
+.bring-card.open{flex-grow:4.4}
+.bring-card button{position:relative;display:block;width:100%;height:100%;border:0;padding:0;background:#161616;color:#fff;text-align:left;font:inherit;overflow:hidden}
+.bring-card button:focus-visible{outline:3px solid var(--blue);outline-offset:6px}
+.bring-pic,.bring-pic img,.bring-pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bring-pic img{object-fit:cover;transition:transform .9s cubic-bezier(.3,1,.35,1);transform:scale(1.06)}
+.bring-card.open img{transform:none}
+.bring-pic::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(to bottom,rgba(10,10,18,0),rgba(10,10,18,.86))}
+.bring-words{position:absolute;left:0;bottom:0;padding:20px 16px;width:100%}
+.bring-words b{display:block;font-family:var(--display);font-weight:800;font-size:18px;line-height:1.05;letter-spacing:-.03em;transition:font-size .5s cubic-bezier(.3,1,.35,1)}
+.bring-words .more{display:block;width:min(440px,78vw);max-height:0;opacity:0;overflow:hidden;font-size:17px;line-height:1.45;transition:opacity .2s,max-height .5s cubic-bezier(.3,1,.35,1)}
+.bring-words .more>span{display:block;padding-top:10px}
+.bring-words .more i{display:inline-block;margin-top:14px;font-style:normal;font-weight:500;font-size:14px;background:var(--pink);color:var(--ink);border-radius:99px;padding:5px 14px}
+.bring-card.open .bring-words{padding:30px}
+.bring-card.open b{font-size:clamp(32px,3.3vw,46px)}
+.bring-card.open .more{max-height:190px;opacity:1;transition:opacity .35s .3s,max-height .5s cubic-bezier(.3,1,.35,1)}
+.bring-sel{position:absolute;left:0;top:0;pointer-events:none;border:2px solid #0d99ff;z-index:3}
+.bring-sel i{position:absolute;width:11px;height:11px;background:#fff;border:2px solid #0d99ff}
+.bring-sel i:nth-of-type(1){left:-7px;top:-7px}.bring-sel i:nth-of-type(2){right:-7px;top:-7px}.bring-sel i:nth-of-type(3){left:-7px;bottom:-7px}.bring-sel i:nth-of-type(4){right:-7px;bottom:-7px}
+.bring-sel .n{position:absolute;left:-2px;bottom:calc(100% + 10px);font-weight:500;font-size:14px;line-height:1;color:#0b7bd0;white-space:nowrap}
+.bring-sel .s{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);background:#0b7bd0;color:#fff;border-radius:4px;font-weight:500;font-size:12px;line-height:1;padding:5px 7px;white-space:nowrap}
+/* the oats are drawn, so dark words on the table instead of a shadow */
+.bring-card.light button{color:#33141c;background:#ead6c1}.bring-card.light .bring-pic::after{display:none}
+@media (min-width:821px) and (max-width:1120px){.bring-card:not(.open) b{font-size:14px;letter-spacing:-.02em}}
+@media (max-width:820px){
+  .bring-sel .n{display:none}.bring-words b{font-size:22px}
+  .bring-row{flex-direction:column;height:760px;gap:12px}
+  .bring-card.open{flex-grow:5}.bring-words{padding:16px 18px}.bring-card.open .bring-words{padding:22px}
+  .bring-pic::after{inset:0}.bring-card.open .bring-pic::after{inset:30% 0 0}
+  .bring-words .more{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.bring-card,.bring-words *,.bring-pic img{transition:none!important}}
+.bring-card.light.open b{font-size:clamp(28px,2.7vw,38px)}.bring-card.light.open .bring-words{padding-bottom:24px}

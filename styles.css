@@ -278,9 +278,11 @@ footer a{text-decoration:none} footer a:hover{color:var(--blue)}
 .dot-cursor{position:fixed;left:0;top:0;width:1px;height:1px;overflow:visible;z-index:9999;pointer-events:none;opacity:0;transition:opacity .2s;will-change:transform}
 .dot-cursor.show{opacity:1}
 .dot-cursor path{fill:var(--blue);transition:fill .2s ease,fill-opacity .2s ease}
-.dot-cursor.link path{fill-opacity:.4}
+.dot-cursor.faint path{fill-opacity:.2}
 .dot-cursor.on-dark path{fill:#7482ff}
 .dot-cursor.on-blue path{fill:#fff}
+::highlight(word){color:#2b3be6}
+::highlight(word-dark){color:#8f9bff}
 /* see-through image first: some browsers keep drawing the arrow with plain "none" */
 html.has-dot,html.has-dot *,html.has-dot *::before,html.has-dot *::after{cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAEklEQVR4XmNgGAWjYBSMAggAAAQQAAFmwWQLAAAAAElFTkSuQmCC) 0 0,none!important}
 html.has-dot.dot-b,html.has-dot.dot-b *,html.has-dot.dot-b *::before,html.has-dot.dot-b *::after{cursor:none!important}
@@ -311,3 +313,8 @@ html.has-dot video:fullscreen{cursor:auto!important}
 .story canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .project:hover .story:not(.done) .view{opacity:0}
 @media (hover:none){.story:not(.done) .view{opacity:0}}
+
+/* Safari and iPhones can select the words inside a picture. Pictures here are for looking at and tapping, so stop that */
+img,canvas{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+a img,button img,.c-stage img,.p-img img{pointer-events:none}
+.toggle,.tab,.c-btn,.dot{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}

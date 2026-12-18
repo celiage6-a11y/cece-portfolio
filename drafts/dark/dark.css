@@ -1,0 +1,12 @@
+/* v2: dark */
+:root{--ink:#f4f1ec;--muted:#9a978f;--bg:#0b0b0c;--blue:#7d86ff;--pink:#ffb8d4;--line:#2a2a2e;--white:#17171a}
+body{background:var(--bg);color:var(--ink)}
+.nav{background:rgba(11,11,12,.85);border-bottom-color:rgba(255,255,255,.06)}
+.pill,.tag{background:#1b1b1f;color:var(--ink)}
+.p-img .view{background:var(--ink);color:#0b0b0c}
+.skills span{color:#0b0b0c}
+.btn.dark{background:var(--ink);color:#0b0b0c}
+.wheel .w.on{background:linear-gradient(110deg,var(--ink) 0 38%,#7d86ff 46%,#ffb8d4 50%,#7d86ff 54%,var(--ink) 62% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text}
+.fontbar{position:fixed;z-index:99;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:6px;background:#1b1b1f;border:1px solid #333;border-radius:999px;padding:6px;font:500 14px system-ui}
+.fontbar button{border:0;border-radius:999px;padding:9px 16px;background:none;color:#ccc;cursor:pointer;font:inherit}
+.fontbar button[aria-pressed=true]{background:#f4f1ec;color:#0b0b0c}

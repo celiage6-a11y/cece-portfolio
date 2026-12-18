@@ -86,7 +86,7 @@ document.querySelectorAll('.toggle').forEach(function (t) {
   }
   place(true);
   if (still) return;
-  setInterval(function () { k = (k + 1) % N; place(false); }, 1400);
+  setInterval(function () { k = (k + 1) % N; place(false); }, 3200);
 })();
 
 // Blob cursor: a soft blue drop that replaces the mouse arrow. It stretches and moulds as it's dragged, then wobbles back to round
@@ -107,7 +107,7 @@ document.querySelectorAll('.toggle').forEach(function (t) {
     pts.push({ a: a, ux: Math.cos(a), uy: Math.sin(a), x: 0, y: 0, vx: 0, vy: 0 });
   }
   var mx = 0, my = 0, px = 0, py = 0, started = false;
-  var size = 13, sizeV = 0, sizeTo = 13, over = false, down = false;
+  var size = 10, sizeV = 0, sizeTo = 10, over = false, down = false;
   var running = false, last = 0, acc = 0, time = 0, lastT = null;
 
   function isDark(el) {
@@ -177,31 +177,58 @@ document.querySelectorAll('.toggle').forEach(function (t) {
     if (running) return;
     running = true; last = performance.now(); requestAnimationFrame(frame);
   }
-  function resize() { sizeTo = (over ? 24 : 13) * (down ? 0.75 : 1); wake(); }
+  function resize() { sizeTo = (over ? 24 : 10) * (down ? 0.75 : 1); wake(); }
 
-  document.addEventListener('pointermove', function (e) {
-    if (e.pointerType !== 'mouse') return;
-    var t = e.target.closest ? e.target : document.body;
-    mx = e.clientX; my = e.clientY;
-    if (!started) { px = mx; py = my; started = true; }
+  // which word is the blob on? It gets coloured with a highlight, so the page itself never changes
+  var marks = window.Highlight && window.CSS && CSS.highlights ? { word: new Highlight(), 'word-dark': new Highlight() } : null;
+  if (marks) Object.keys(marks).forEach(function (k) { CSS.highlights.set(k, marks[k]); });
+  function wordAt(x, y) {
+    var node, at, r;
+    if (document.caretPositionFromPoint) { var c = document.caretPositionFromPoint(x, y); if (c) { node = c.offsetNode; at = c.offset; } }
+    else if (document.caretRangeFromPoint) { r = document.caretRangeFromPoint(x, y); if (r) { node = r.startContainer; at = r.startOffset; } }
+    if (!node || node.nodeType !== 3) return null;
+    var t = node.data, part = /[\p{L}\p{N}£%&@'’\-]/u, from = at, to = at;
+    while (from > 0 && part.test(t[from - 1])) from--;
+    while (to < t.length && part.test(t[to])) to++;
+    if (from === to) return null;
+    r = document.createRange(); r.setStart(node, from); r.setEnd(node, to);
+    var on = [].some.call(r.getClientRects(), function (b) { return x >= b.left - 3 && x <= b.right + 3 && y >= b.top - 3 && y <= b.bottom + 3; });
+    return on ? r : null;
+  }
+  function look() {
+    var t = document.elementFromPoint(mx, my) || document.body;
     over = !!t.closest('a,button,.c-stage');
-    dot.classList.add('show');
-    dot.classList.toggle('link', over);
+    var words = [].some.call(t.childNodes, function (n) { return n.nodeType === 3 && n.data.trim(); });
+    dot.classList.toggle('faint', words || !!t.closest('a,button,img,video,canvas,.c-stage')); // see-through on top of anything you'd want to read or look at
     if (t !== lastT) {
       lastT = t;
       var blue = !!t.closest('.btn,.watch');
       dot.classList.toggle('on-blue', blue);           // these buttons turn blue on hover
       dot.classList.toggle('on-dark', !blue && isDark(t)); // lighter blue so it doesn't get lost
     }
+    if (marks) {
+      marks.word.clear(); marks['word-dark'].clear();
+      var w = words && !dot.classList.contains('on-blue') && wordAt(mx, my);
+      if (w) marks[dot.classList.contains('on-dark') ? 'word-dark' : 'word'].add(w);
+    }
     resize();
+  }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    mx = e.clientX; my = e.clientY;
+    if (!started) { px = mx; py = my; started = true; }
+    dot.classList.add('show');
+    look();
   });
+  var soon = false;
+  addEventListener('scroll', function () { if (started && !soon) { soon = true; requestAnimationFrame(function () { soon = false; look(); }); } }, { passive: true });
   document.addEventListener('pointerdown', function () { down = true; resize(); });
   document.addEventListener('pointerup', function () { down = false; resize(); });
   // browsers can bring the arrow back after a click, a scroll or switching windows, so ask for the empty cursor again
   function hideArrow() { var r = document.documentElement; r.classList.toggle('dot-b'); }
   ['pointerdown', 'pointerup', 'scroll', 'focus', 'pageshow'].forEach(function (n) { var t; addEventListener(n, function () { clearTimeout(t); t = setTimeout(hideArrow, 60); }, { passive: true }); });
   document.documentElement.addEventListener('mouseenter', hideArrow);
-  document.documentElement.addEventListener('mouseleave', function () { dot.classList.remove('show'); started = false; });
+  document.documentElement.addEventListener('mouseleave', function () { dot.classList.remove('show'); started = false; if (marks) { marks.word.clear(); marks['word-dark'].clear(); } });
 })();
 
 // One picture of three phones becomes three separate phones, so they can move on their own
