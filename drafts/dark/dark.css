@@ -13,8 +13,8 @@ body{background:var(--bg);color:var(--ink)}
 /* aura: two soft blurred glows in the hero. They drift on their own and slowly follow the mouse (aura.js sets --ax --ay --bx --by) */
 .hero-home{position:relative;isolation:isolate;overflow:hidden;--ax:72vw;--ay:8vw;--bx:58vw;--by:22vw}
 .hero-home::before,.hero-home::after{content:"";position:absolute;left:0;top:0;z-index:-1;border-radius:50%;filter:blur(120px);pointer-events:none}
-.hero-home::before{width:58vw;height:58vw;max-width:860px;max-height:860px;translate:calc(var(--ax) - 50%) calc(var(--ay) - 50%);background:radial-gradient(circle at 45% 45%,#2f3fe8 0,#1a22a8 45%,transparent 70%);opacity:.5;animation:aura1 18s ease-in-out infinite alternate}
-.hero-home::after{width:38vw;height:38vw;max-width:560px;max-height:560px;translate:calc(var(--bx) - 50%) calc(var(--by) - 50%);background:radial-gradient(circle,#4a2fd6 0,#1f1480 50%,transparent 72%);opacity:.38;animation:aura2 22s ease-in-out infinite alternate}
+.hero-home::before{width:58vw;height:58vw;max-width:860px;max-height:860px;translate:calc(var(--ax) - 50%) calc(var(--ay) - 50%);background:radial-gradient(circle at 45% 45%,#2f3fe8 0,#1a22a8 45%,transparent 70%);opacity:calc(.5 * var(--af,1));animation:aura1 18s ease-in-out infinite alternate}
+.hero-home::after{width:38vw;height:38vw;max-width:560px;max-height:560px;translate:calc(var(--bx) - 50%) calc(var(--by) - 50%);background:radial-gradient(circle,#4a2fd6 0,#1f1480 50%,transparent 72%);opacity:calc(.38 * var(--af,1));animation:aura2 22s ease-in-out infinite alternate}
 @keyframes aura1{to{transform:scale(1.15) rotate(8deg)}}
 @keyframes aura2{to{transform:scale(.88) rotate(-10deg)}}
 @media (prefers-reduced-motion:reduce){.hero-home::before,.hero-home::after{animation:none}}
