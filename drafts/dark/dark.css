@@ -1,5 +1,5 @@
 /* v3: dark. Inter Tight for headings, deeper purple, no pink, aura glow in the hero */
-:root{--ink:#f4f1ec;--muted:#9a978f;--bg:#0b0b0c;--blue:#3348ff;--pink:#3348ff;--line:#2a2a2e;--white:#17171a;--display:'Inter Tight',system-ui,sans-serif}
+:root{--ink:#f4f1ec;--muted:#9a978f;--bg:#0b0b0c;--blue:#3348ff;--pink:#3348ff;--line:#2a2a2e;--white:#17171a;--font:'Figtree';--display:var(--font),system-ui,sans-serif;--body:var(--font),system-ui,sans-serif}
 body{background:var(--bg);color:var(--ink)}
 .nav{background:rgba(11,11,12,.85);border-bottom-color:rgba(255,255,255,.06)}
 .pill,.tag{background:#1b1b1f;color:var(--ink)}
@@ -30,9 +30,6 @@ body{background:var(--bg);color:var(--ink)}
 .name .im,.name .cece,.name .b,.name .p{transition:color .45s ease,text-shadow .45s ease}
 .name.egg .im,.name.egg .cece,.name.egg .b,.name.egg .p{color:#ff2fb9;text-shadow:0 0 18px rgba(255,47,185,.65),0 0 60px rgba(255,47,185,.35)}
 /* bigger name and greeting, heavier */
-.name{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(76px,18vw,270px);line-height:.84;letter-spacing:-.025em}
-.greet{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(44px,7.4vw,112px);letter-spacing:-.01em}
-.greet .w{font-style:italic}
 /* smaller, narrower boxes under the name: top left stays put, right side pulled in */
 .hero-foot{align-items:flex-start}
 .intro{font-size:clamp(16px,1.3vw,18px);max-width:400px}
@@ -43,3 +40,11 @@ body{background:var(--bg);color:var(--ink)}
 /* stripped back project text */
 .p-title{font-size:clamp(26px,2.3vw,34px);letter-spacing:-.03em;margin-bottom:10px}
 .p-text{font-size:16px;max-width:420px}
+/* one bold, casual font for the whole homepage (the preview has a switcher to compare) */
+.name{font-weight:800;font-size:clamp(72px,16.5vw,240px);line-height:.88;letter-spacing:-.045em}
+.greet{font-weight:800;font-size:clamp(40px,6.6vw,96px);letter-spacing:-.035em}
+.h-section,.work h2,.about h2,.email,.p-title,.next-card b,.logo{font-weight:800}
+/* preview-only font switcher */
+.fontbar{position:fixed;z-index:99;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:6px;background:#1b1b1f;border:1px solid #333;border-radius:999px;padding:6px}
+.fontbar button{border:0;border-radius:999px;padding:9px 16px;background:none;color:#ccc;cursor:pointer;font-size:14px;font-weight:600}
+.fontbar button[aria-pressed=true]{background:#f4f1ec;color:#0b0b0c}
