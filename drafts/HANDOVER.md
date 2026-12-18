@@ -36,7 +36,7 @@ Blob cursor, Third Space phones sliding in, homepage STAKE story card, project t
 - "Oat pots, step by step" lesson page.
 
 ## Important
-- The unpublished changes only exist in the old chat's workspace. A new chat can't see them unless they're saved to GitHub on a separate branch, or I re-attach the preview files.
+- All unpublished work is saved on the GitHub branch `work-in-progress` (not live). Site changes are in the normal files; drafts and previews are in the `drafts/` folder, with HANDOVER.md. Main is still what's live.
 - The oat pots steps were built by Claude, not by me. Don't present them as my process. I'm making my own version from the simple Figma one.
 
 ## Still to do
