@@ -1,12 +1,20 @@
-/* v2: dark */
-:root{--ink:#f4f1ec;--muted:#9a978f;--bg:#0b0b0c;--blue:#7d86ff;--pink:#ffb8d4;--line:#2a2a2e;--white:#17171a}
+/* v3: dark. Inter Tight for headings, deeper purple, no pink, aura glow in the hero */
+:root{--ink:#f4f1ec;--muted:#9a978f;--bg:#0b0b0c;--blue:#6a4dff;--pink:#6a4dff;--line:#2a2a2e;--white:#17171a;--display:'Inter Tight',system-ui,sans-serif}
 body{background:var(--bg);color:var(--ink)}
 .nav{background:rgba(11,11,12,.85);border-bottom-color:rgba(255,255,255,.06)}
 .pill,.tag{background:#1b1b1f;color:var(--ink)}
 .p-img .view{background:var(--ink);color:#0b0b0c}
-.skills span{color:#0b0b0c}
+.skills span{background:#1f1a3d;color:var(--ink)}
 .btn.dark{background:var(--ink);color:#0b0b0c}
-.wheel .w.on{background:linear-gradient(110deg,var(--ink) 0 38%,#7d86ff 46%,#ffb8d4 50%,#7d86ff 54%,var(--ink) 62% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text}
-.fontbar{position:fixed;z-index:99;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:6px;background:#1b1b1f;border:1px solid #333;border-radius:999px;padding:6px;font:500 14px system-ui}
-.fontbar button{border:0;border-radius:999px;padding:9px 16px;background:none;color:#ccc;cursor:pointer;font:inherit}
-.fontbar button[aria-pressed=true]{background:#f4f1ec;color:#0b0b0c}
+.name,.greet{letter-spacing:-.045em}
+.h-section,.work h2,.about h2,.email,.p-title,.next-card b{letter-spacing:-.03em}
+.name .p{color:var(--ink)}
+.wheel .w.on{background:linear-gradient(110deg,var(--ink) 0 38%,#8a72ff 46%,#c9bcff 50%,#8a72ff 54%,var(--ink) 62% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text}
+/* aura: two soft blurred blobs in the empty top right of the hero, drifting slowly */
+.hero-home{position:relative;isolation:isolate;overflow:hidden}
+.hero-home::before,.hero-home::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none}
+.hero-home::before{width:46vw;height:46vw;max-width:680px;max-height:680px;right:-6vw;top:-14vw;background:radial-gradient(circle at 40% 40%,#5b3df5 0,#3a1fb8 45%,transparent 70%);opacity:.55;animation:aura1 18s ease-in-out infinite alternate}
+.hero-home::after{width:30vw;height:30vw;max-width:440px;max-height:440px;right:16vw;top:2vw;background:radial-gradient(circle,#1e3cff 0,#0f1f8f 50%,transparent 72%);opacity:.4;animation:aura2 22s ease-in-out infinite alternate}
+@keyframes aura1{to{transform:translate(-6vw,4vw) scale(1.12)}}
+@keyframes aura2{to{transform:translate(5vw,-3vw) scale(.9)}}
+@media (prefers-reduced-motion:reduce){.hero-home::before,.hero-home::after{animation:none}}
