@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plateful · Cece Buchanan</title>
+<meta name="description" content="Plateful: an app that helps students in shared houses cook together, use up food before it goes off and split the cost fairly.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=20261230">
+<link rel="stylesheet" href="styles.css?v=20261230">
+<link rel="stylesheet" href="dark.css?v=20261230">
+<link rel="stylesheet" href="plateful.css?v=20261230">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="index.html">← CB.</a>
+  <ul><li><a href="index.html#work">Work</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+</div></nav>
+<header class="cs-hero pf-hero"><div class="wrap">
+  <div>
+    <span class="label">UXD301 Content Design  ·  Year 2</span>
+    <h1><img src="images/plateful-logo.svg" alt="Plateful"></h1>
+    <p class="sub">One shared dinner, made from food already in your house.</p>
+    <p class="lead">An app that helps students in shared houses cook together, use up food before it goes off and split the cost fairly.</p>
+  </div>
+  <div class="pf-phones"><img src="images/plateful-today.webp" alt="Plateful home screen: vote on dinner and say if you’re in"><img src="images/plateful-myfood.webp" alt="My food screen, with what needs using first at the top"></div>
+</div></header>
+<section class="context"><div class="wrap"><div class="grid"><div class="fact"><span class="mono">Services</span><b>Research, UX writing, branding and UI</b></div><div class="fact"><span class="mono">Role</span><b>Just me</b></div><div class="fact"><span class="mono">Brief</span><b>An app for a Sustainable Development Goal</b></div><div class="fact"><span class="mono">For</span><b>Students in shared houses</b></div><div class="fact"><span class="mono">Tools</span><b>Figma, Notion</b></div></div></div></section>
+<section class="problem"><div class="wrap">
+  <div class="grid">
+    <div><span class="label sage">The problem</span><h2 class="h-section">Nobody plans dinner, so food gets binned.</h2>
+      <p>In a shared house everyone shops and cooks for themselves. You end up with too much of the same thing, and some of it goes off before anyone gets to it.</p>
+      <p style="margin-top:18px">I looked in my own fridge first. For one house, there were four milks and three jars of mayonnaise.</p></div>
+    <div class="card green"><div class="stat-big">£273</div><p style="font-size:20px;margin-bottom:22px">of food a year, thrown out by the average student in one study.</p><span class="mono">Zero Waste Scotland, 155 students, 2019</span></div>
+  </div>
+  <div class="card hmw-wide oat"><span class="label">How might we</span><p class="hmw-text">Make cooking one shared dinner, from food already in your house, feel as easy as ordering a takeaway?</p></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <span class="label sage">Research</span><h2 class="h-section">What I found out first</h2>
+  <div class="three">
+    <div class="card light"><h3>It mostly happens at home</h3><p>About 60% of the UK’s food waste comes from households, not shops or restaurants. That’s why I designed for the kitchen and not the supermarket.</p><span class="src">WRAP, 2023</span></div>
+    <div class="card light"><h3>Nobody joins it up</h3><p>I compared Too Good To Go, HelloFresh, SuperCook, Olio and Splitwise. Each one does a bit of the job, but none of them do food, dinner and money for one house.</p></div>
+    <div class="card light"><h3>It was trying to do too much</h3><p>My first idea had surplus food pickups and budgets in it too. After a critique I cut it down to two things: share a dinner and waste less.</p></div>
+  </div>
+</div></section>
+<section class="pf-app"><div class="wrap">
+  <span class="label">The app</span><h2 class="h-section">From the shopping bag to splitting the bill</h2>
+  <div class="row5"><figure><img src="images/plateful-right.webp" alt="Is this right? screen, checking a scanned receipt" loading="lazy"><figcaption><b>Scan your receipt</b><span>Tick what you’ll share. Receipts don’t show use-by dates, so you can fix our guess.</span></figcaption></figure><figure><img src="images/plateful-today.webp" alt="Home screen with a dinner vote" loading="lazy"><figcaption><b>Vote on dinner</b><span>Three ideas from what’s in the house, then say if you’re in.</span></figcaption></figure><figure><img src="images/plateful-recipe.webp" alt="Recipe screen for creamy mushroom pasta" loading="lazy"><figcaption><b>See whose food it is</b><span>Every ingredient has a face beside it, so nobody’s surprised.</span></figcaption></figure><figure><img src="images/plateful-cook.webp" alt="Cook mode, step 2 of 6" loading="lazy"><figcaption><b>Cook it together</b><span>One step at a time, with a short clip and real amounts.</span></figcaption></figure><figure><img src="images/plateful-flatmates.webp" alt="Flatmates’ food screen" loading="lazy"><figcaption><b>Keep some things yours</b><span>Off limits food never ends up in a recipe.</span></figcaption></figure></div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="split">
+  <div><span class="label sage">Money</span><h2 class="h-section">No awkward money chat.</h2>
+    <p class="intro-p">Splitting the bill is the bit that people fall out over. So the app works out who used what, then shows you exactly why you owe it, right down to half a bag of peppers.</p></div>
+  <img class="sheet" src="images/plateful-money-sheet.webp" alt="Why you owe £9.60: a list of the food you used from each flatmate, with prices" loading="lazy">
+</div></div></section>
+<section class="sec"><div class="wrap">
+  <span class="label sage">Testing</span><h2 class="h-section">Two people, and what they changed</h2>
+  <div class="two">
+    <div class="card light"><span class="num">01</span><h3>My flatmate</h3><ul><li>“Who’s in for dinner” moved up, because it’s the bit you need to answer today</li><li>Voting now says how it works and when it closes</li><li>Cooking steps became short clips with amounts like “whole punnet”</li><li>She liked the idea of a nudge without opening the app, so I designed a home screen widget</li></ul></div>
+    <div class="card light"><span class="num">02</span><h3>A student from another flat</h3><ul><li>Flatmates’ food got clearer labels, so you can tell whose is whose</li><li>“Is this right?” now shows the price and the amount for every item</li><li>Money got a full breakdown, so the total isn’t just a number</li></ul></div>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <span class="label sage">Design decisions</span><h2 class="h-section">Making it feel like a kitchen</h2>
+  <div class="three">
+    <div class="card oat"><img class="mark" src="images/plateful-logo.svg" alt="Plateful logo, with a ladle for the L"><h3>A ladle for the L</h3><p>One ladle serves everyone, so it says sharing without having to spell it out.</p></div>
+    <div class="card oat"><div class="days"><i style="background:#f9c3b4">Tomorrow</i><i style="background:#fbe3a6">Friday</i><i style="background:#d7ebd9">Next week</i></div><h3>Colour tells you when</h3><p>Red, amber and green show what to use first. The date is always written out too, so it never relies on colour.</p></div>
+    <div class="card oat"><p class="voice">“Cook with what’s going off”</p><h3>Like a sound flatmate</h3><p>Clear first, friendly second. Fraunces for the headings makes it feel like a recipe book, not another tech app.</p></div>
+  </div>
+  <div class="card light nav-note"><h3>Six tabs down to five</h3><p>Fewer choices are quicker to pick from (Hick’s Law). Profile moved to the top right, where people already look for it (Jakob’s Law).</p></div>
+</div></section>
+<section class="outcome"><div class="wrap"><div class="grid">
+  <div class="card light"><span class="mono">What I learned</span><p>My first tester was a friend, and I asked her about the widget in a way that nudged her towards yes. Next time I’d write the questions out first and test with people I don’t live with.</p></div>
+  <div class="card green"><span class="mono">Next time</span><p>Give the Money and Profile screens as many rounds as the home screen got, and find a better answer for use-by dates, because receipts don’t have them.</p></div>
+</div></div></section>
+<section class="next"><div class="wrap">
+  <a class="next-card" href="third-space.html" style="background:#0f3a40;color:#fff"><div><span class="mono">Next project</span><b>Third Space</b></div><span class="arrow">→</span></a>
+</div></section>
+<footer><div class="wrap"><span>CECE BUCHANAN · BELFAST</span><a href="mailto:celiage6@icloud.com">CELIAGE6@ICLOUD.COM</a></div></footer>
+<script src="script.js?v=20261230"></script>
+<script src="dark.js?v=20261230"></script>
+</body>
+</html>

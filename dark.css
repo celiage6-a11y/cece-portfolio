@@ -1,0 +1,150 @@
+/* The dark theme. Loads after styles.css */
+:root{--ink:#f4f1ec;--muted:#9a978f;--bg:#0b0b0c;--blue:#3348ff;--link:#8b98ff;--pink:#3348ff;--line:#2a2a2e;--white:#17171a;--font:'Figtree';--display:var(--font),system-ui,sans-serif;--body:var(--font),system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink)}
+.nav{background:rgba(11,11,12,.85);border-bottom-color:rgba(255,255,255,.06)}
+.pill,.tag{background:#1b1b1f;color:var(--ink)}
+.p-img .view{background:var(--ink);color:#0b0b0c}
+.skills span{background:#161c4d;color:var(--ink)}
+.btn.dark{background:var(--ink);color:#0b0b0c}
+.h-section,.work h2,.about h2,.email,.p-title,.next-card b{letter-spacing:-.03em}
+.name .p{color:var(--ink)}
+.wheel .w.on{background:linear-gradient(110deg,var(--ink) 0 38%,#5b6cff 46%,#b9c2ff 50%,#5b6cff 54%,var(--ink) 62% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text}
+/* aura: a fixed layer behind the whole page with two soft glows. aura.js moves them after the mouse (slowly) and sets --af: full at the top, faint further down */
+.aura{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;--ax:72vw;--ay:8vw;--bx:58vw;--by:22vw}
+.aura i{position:absolute;left:0;top:0;border-radius:50%;filter:blur(120px)}
+.aura i:first-child{width:58vw;height:58vw;max-width:860px;max-height:860px;translate:calc(var(--ax) - 50%) calc(var(--ay) - 50%);background:radial-gradient(circle at 45% 45%,#2f3fe8 0,#1a22a8 45%,transparent 70%);opacity:calc(.5 * var(--af,1));animation:aura1 18s ease-in-out infinite alternate}
+.aura i:last-child{width:38vw;height:38vw;max-width:560px;max-height:560px;translate:calc(var(--bx) - 50%) calc(var(--by) - 50%);background:radial-gradient(circle,#4a2fd6 0,#1f1480 50%,transparent 72%);opacity:calc(.38 * var(--af,1));animation:aura2 22s ease-in-out infinite alternate}
+@keyframes aura1{to{transform:scale(1.15) rotate(8deg)}}
+@keyframes aura2{to{transform:scale(.88) rotate(-10deg)}}
+@media (prefers-reduced-motion:reduce){.aura i{animation:none}}
+.nav{background:rgba(11,11,12,.7)}
+/* project pictures stay crisp, with a soft glow behind in each project's own colours */
+.p-img{overflow:visible}
+.p-img img{border-radius:22px}
+.p-img::before{content:"";position:absolute;inset:-3%;z-index:-1;border-radius:60px;filter:blur(70px);opacity:0;transition:opacity .4s,inset .4s}
+.project:hover .p-img::before{opacity:.35;inset:-4%}
+.p-img:has(img[alt*="Third Space"])::before{background:radial-gradient(circle at 35% 40%,#1f7a72,#0f4a46 60%,#e8b730 100%)}
+.p-img:has(img[alt*="90s"])::before{background:radial-gradient(circle at 50% 50%,#f2c230,#c9821a 70%)}
+.p-img:has(img[alt*="STAKE"])::before{background:radial-gradient(circle at 50% 50%,#ff8a1f,#e8620a 70%)}
+/* easter egg: hover I'm, then Cece, then Buchanan, in that order, and the name turns pink until you leave Buchanan */
+.name .im,.name .cece,.name .b,.name .p{transition:color .45s ease,text-shadow .45s ease}
+.name.egg .im,.name.egg .cece,.name.egg .b,.name.egg .p{color:#ff2fb9;text-shadow:0 0 18px rgba(255,47,185,.65),0 0 60px rgba(255,47,185,.35)}
+/* bigger name and greeting, heavier */
+/* smaller, narrower boxes under the name: top left stays put, right side pulled in */
+.hero-foot{align-items:flex-start}
+.intro{font-size:clamp(16px,1.3vw,18px);max-width:400px}
+.facts{font-size:12px;line-height:1.8}
+.facts span{white-space:nowrap}
+/* heavier font spills past the letter box, so give the shiny greeting room on both sides or its last letters get cut */
+.wheel .w{padding:0 .18em 0 .04em;margin-left:-.04em}
+/* stripped back project text */
+.p-title{font-size:clamp(26px,2.3vw,34px);letter-spacing:-.03em;margin-bottom:10px}
+.p-text{font-size:16px;max-width:420px}
+/* one bold, casual font for the whole homepage */
+.name{font-weight:800;font-size:clamp(72px,16.5vw,240px);line-height:.88;letter-spacing:-.045em}
+.greet{font-weight:800;font-size:clamp(40px,6.6vw,96px);letter-spacing:-.035em}
+.h-section,.work h2,.about h2,.email,.p-title,.next-card b,.logo{font-weight:800}
+/* Projects: small picture cards with the text beside them (3 main, then 2 smaller). The text starts tucked behind the picture and slides out when the card scrolls into view (projects.js adds .in) */
+.work .wrap{max-width:1280px}
+.proj-main{display:grid;grid-template-columns:1fr;gap:72px}
+.proj-small{display:grid;grid-template-columns:1fr 1fr;gap:56px 48px}
+.proj{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:56px;align-items:center;color:inherit;text-decoration:none}
+.proj-small .proj{grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px}
+.proj-img{position:relative;z-index:2;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#151517}
+.proj-small .proj-img{border-radius:18px}
+.proj-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .proj-img img{transform:scale(1.04)}
+.proj-text{position:relative;z-index:1;transform:translateX(-90px);opacity:0;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
+.proj.in .proj-text{transform:none;opacity:1}
+.proj-title{font-weight:800;font-size:clamp(30px,3vw,44px);letter-spacing:-.03em;line-height:1.05;margin:6px 0 14px}
+.proj-small .proj-title{font-size:clamp(22px,2vw,28px);margin:4px 0 8px}
+.proj-desc{font-size:18px;line-height:1.5;color:var(--muted);max-width:460px;margin:0 0 18px}
+.proj-small .proj-desc{font-size:15px;margin-bottom:12px}
+.proj-small .tags .tag{font-size:12px}
+.proj-also{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:120px 0 32px;padding-top:32px;border-top:1px solid var(--line)}
+@media (max-width:820px){.proj,.proj-small .proj{grid-template-columns:1fr;gap:20px}.proj-small{grid-template-columns:1fr 1fr;gap:32px 20px}.proj-text{transform:translateY(-24px)}}
+@media (max-width:480px){.proj-small{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.proj-text{transform:none;opacity:1;transition:none}}
+.proj-img-wrap{position:relative}
+.proj{position:relative}
+.proj::before{content:"";position:absolute;z-index:0;left:0;top:50%;width:min(560px,45%);aspect-ratio:4/3;transform:translateY(-50%);border-radius:40px;filter:blur(60px);opacity:0;transition:opacity .4s;pointer-events:none}
+.proj-small .proj::before{width:260px}
+.proj:hover::before{opacity:.35}
+.proj:has(img[alt*="STAKE"])::before{background:#ff7f11}
+.proj:has(img[alt*="Plateful"])::before{background:#1f4d3f}
+.proj:has(img[alt*="Third Space"])::before{background:#1f7a72}
+.proj:has(img[alt*="Spoonful"])::before{background:#cf1f4a}
+.proj:has(img[alt*="90s"])::before{background:#f2c230}
+/* the 3 main projects side by side: picture on top, text slides down from behind it */
+.proj-main{grid-template-columns:repeat(3,1fr);gap:40px}
+.proj-main .proj{grid-template-columns:1fr;gap:24px;align-items:start}
+.proj-main .proj-title{font-size:clamp(26px,2.2vw,34px)}
+.proj-main .proj-desc{font-size:16px}
+.proj-main .proj-text{transform:translateY(-60px)}
+.proj-main .proj.in .proj-text{transform:none}
+.proj-main .proj::before{width:100%;top:0;transform:none}
+.proj-main .proj:nth-child(2){transition-delay:.1s}
+.proj-main .proj:nth-child(2) .proj-text{transition-delay:.12s}
+.proj-main .proj:nth-child(3) .proj-text{transition-delay:.24s}
+@media (max-width:980px){.proj-main{gap:24px}.proj-main .proj-desc{font-size:14px}.proj-main .tags .tag{font-size:11px}}
+@media (max-width:680px){.proj-main{grid-template-columns:1fr}}
+/* boxes that were white on the light site: make them dark cards so their text stays readable */
+.tab,.panel,.light,.cs-video-grid,.toggle .tpill{background:#17171a;color:var(--ink);border-color:var(--line)}
+.browser{background:#17171a}
+/* About: small "Where I've been" card that drops down to show the jobs and photos */
+.brands{margin-top:40px;border:1px solid var(--line);border-radius:24px;background:#141416;overflow:hidden;transition:border-color .3s}
+.brands:hover,.brands[open]{border-color:#3a3a42}
+.brands summary{list-style:none;display:flex;align-items:center;gap:28px;padding:22px 28px;cursor:pointer}
+.brands summary::-webkit-details-marker{display:none}
+.brands-stack{position:relative;flex:0 0 150px;height:96px}
+.brands-stack img{position:absolute;top:0;width:66px;height:88px;object-fit:cover;border-radius:10px;border:3px solid #141416;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.brands-stack img:nth-child(1){left:0;transform:rotate(-7deg)}
+.brands-stack img:nth-child(2){left:28px;transform:rotate(-2deg) translateY(4px)}
+.brands-stack img:nth-child(3){left:56px;transform:rotate(3deg)}
+.brands-stack img:nth-child(4){left:84px;transform:rotate(7deg) translateY(4px)}
+.brands:hover .brands-stack img:nth-child(1){transform:rotate(-11deg) translateX(-6px)}
+.brands:hover .brands-stack img:nth-child(4){transform:rotate(11deg) translate(6px,4px)}
+.brands-head{display:flex;flex-direction:column;gap:6px;flex:1}
+.brands-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--link)}
+.brands-title{font-weight:700;font-size:20px;line-height:1.3}
+.brands-toggle{flex:0 0 40px;height:40px;border:1px solid var(--line);border-radius:999px;display:grid;place-items:center;font-size:22px;transition:transform .3s}
+.brands[open] .brands-toggle{transform:rotate(45deg)}
+.brands-body{padding:4px 28px 28px}
+.brands-body p{max-width:640px;margin:0 0 14px;font-size:17px;line-height:1.6}
+.brands-photos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:28px}
+.brands-photos figure{margin:0}
+.brands-photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block}
+.brands-photos figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.brands[open] .brands-body{animation:brandsIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes brandsIn{from{opacity:0;transform:translateY(-10px)}}
+@media (max-width:640px){.brands summary{flex-wrap:wrap}.brands-photos{grid-template-columns:1fr 1fr}}
+
+/* about photo and the "tap to see" line */
+.about .photo{max-width:380px;width:100%;margin-top:36px}
+.brands-hint{color:var(--muted);font-size:15px}
+.brands[open] .brands-hint{display:none}
+.btn{border-color:rgba(244,241,236,.6)}
+.btn.dark{border-color:var(--ink)}
+.nav ul a:hover,.logo:hover,.email:hover,footer a:hover{color:var(--link)}
+/* projects line up with the rest of the page, and every card's words start at the same height */
+.work .wrap{max-width:calc(var(--max) + 2*var(--pad))}
+.proj-main .proj{align-content:start}
+.proj-small .proj{align-items:start}
+.proj-small .proj-text{padding-top:14px}
+@media (max-width:820px){.proj-small .proj-text{padding-top:0}}
+/* case studies on dark */
+.cs-hero h1,.cs-hero .sub{letter-spacing:-.03em}
+.context{padding-bottom:clamp(40px,5vw,72px)}
+.fact{border-top-color:rgba(244,241,236,.75)}
+.notion a{color:var(--link)}
+.tab .t{letter-spacing:-.01em}
+.tab[aria-selected="true"]{border-color:rgba(255,255,255,.14)}
+.stat{border-color:transparent!important}
+.stat b{color:var(--accent)!important}
+.bar i{background:#3a3a42}
+.moment h3{letter-spacing:-.02em}
+/* before and after: the watch screen sits in the middle of its own tinted panel, tag in the same corner every time */
+.moments .toggle{height:264px;border-radius:20px;margin-top:12px}
+.moments .toggle img,.moments .toggle img+img{position:absolute;inset:auto;left:50%;top:66px;height:172px;width:auto;max-width:none;transform:translateX(-50%)}
+.moments .toggle .tpill{top:16px;left:16px;background:#17171a;color:#f4f1ec;border:0;padding:7px 14px;line-height:1.3}
+.moments .toggle:focus-visible,.tab:focus-visible,.c-btn:focus-visible,.dot:focus-visible,.btn:focus-visible,.next-card:focus-visible,.proj:focus-visible,.brands summary:focus-visible{outline:3px solid var(--link);outline-offset:3px}

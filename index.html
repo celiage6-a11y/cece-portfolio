@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cece Buchanan – UX Portfolio</title>
 <meta name="description" content="Cece Buchanan, Digital Design student at Ulster University. UX research, UX writing, UI and branding.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261217g">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=20261230">
+<link rel="stylesheet" href="styles.css?v=20261230">
+<link rel="stylesheet" href="dark.css?v=20261230">
 </head>
 <body>
 <nav class="nav"><div class="wrap">
@@ -29,16 +30,16 @@
   <h2>Projects</h2>
   <div class="proj-main">
   <a class="proj big" href="stake.html">
-    <div class="proj-img"><img src="images/home-stake-dark.webp?v=dark5" alt="STAKE phone and smartwatch screens"></div>
+    <div class="proj-img"><img src="images/home-stake-v2.webp" alt="STAKE phone and smartwatch screens"></div>
     <div class="proj-text">
-      <p class="p-meta">Year 2 · 2 weeks</p>
+      <p class="p-meta">Year 2 · Content Design</p>
       <h3 class="proj-title">STAKE</h3>
       <p class="proj-desc">I kept deleting every fitness app I downloaded, so I designed one where missed workouts have real consequences.</p>
       <div class="tags"><span class="tag">UX research</span><span class="tag">Smartwatch</span><span class="tag">UI</span></div>
     </div>
   </a>
-  <a class="proj big" href="#plateful">
-    <div class="proj-img"><img src="images/home-plateful.webp" alt="Plateful app screens on two phones"></div>
+  <a class="proj big" href="plateful.html">
+    <div class="proj-img"><img src="images/home-plateful-v2.webp" alt="Plateful app screens on two phones"></div>
     <div class="proj-text">
       <p class="p-meta">Year 2 · Content Design</p>
       <h3 class="proj-title">Plateful</h3>
@@ -58,12 +59,12 @@
   </div>
   <p class="proj-also">Also</p>
   <div class="proj-small">
-  <a class="proj" href="#spoonful">
-    <div class="proj-img"><img src="images/home-spoonful.webp" alt="Oat pots with spoons on a sampling stand"></div>
+  <a class="proj" href="spoonful.html">
+    <div class="proj-img"><img src="images/home-spoonful-v2.webp" alt="Spoonful app screens on two phones"></div>
     <div class="proj-text">
       <p class="p-meta">Personal project</p>
       <h3 class="proj-title">Spoonful</h3>
-      <p class="proj-desc">An app for sampling shifts, built after spotting a problem on my own.</p>
+      <p class="proj-desc">Brings the client, the agency and their brand ambassadors together in one app.</p>
       <div class="tags"><span class="tag">Research</span><span class="tag">UI</span></div>
     </div>
   </a>
@@ -82,6 +83,7 @@
 <section class="about" id="about"><div class="wrap">
   <div>
     <h2>More about <span>me</span>.</h2>
+    <img class="photo" src="images/about-photo.webp" width="722" height="598" alt="Cece, framed like a selected layer in Figma. A note reads: slightly more interesting in person." loading="lazy">
   </div>
   <div class="about-copy">
     <p>I'm a second-year Digital Design student at Ulster University, with a particular love for UX research and visual design.</p>
@@ -91,16 +93,17 @@
     <details class="brands">
       <summary>
         <span class="brands-stack"><img src="images/about-qradio.webp" alt=""><img src="images/about-translink.webp" alt=""><img src="images/about-boost.webp" alt=""><img src="images/about-abercrombie.webp" alt=""></span>
-        <span class="brands-head"><span class="brands-kicker">Why I love branding</span><span class="brands-title">Translink, Q Radio, Boost, Spar and Abercrombie</span></span>
+        <span class="brands-head"><span class="brands-kicker">Where I’ve been</span><span class="brands-title">Translink, Q Radio, Boost, Spar and now Abercrombie</span><span class="brands-hint">Tap to see</span></span>
         <span class="brands-toggle" aria-hidden="true">+</span>
       </summary>
       <div class="brands-body">
-        <p>Last year I represented a lot of different brands, including Translink, Q Radio, Boost and Spar. For the day, I was the face of each one, talking to the public, answering questions and passing back what people said to the client.</p>
-        <p>That's where my love for branding comes from. Every brand had its own voice, and my job was to get it across to real people, face to face.</p>
-        <p>Now I'm at Abercrombie, where my favourite part is the visual merchandising and dressing the mannequins.</p>
+        <p>Last year I represented a lot of different brands, including Translink, Q Radio, Boost and Spar. Most days I was out with the public, answering questions, handing out samples and gathering feedback for clients.</p>
+        <p>These jobs further fuelled my passion for user experience design, because every shift I had to think about what the client needed and what people wanted.</p>
+        <p>Now I’m at Abercrombie, where my favourite part is the visual merchandising and helping customers find the clothes that make them feel confident!</p>
         <div class="brands-photos">
           <figure><img src="images/about-qradio.webp" alt="Cece in a Q Radio hat under a balloon arch"><figcaption>Q Radio</figcaption></figure>
           <figure><img src="images/about-translink.webp" alt="Cece in a hi-vis vest by a Translink bus at night"><figcaption>Translink</figcaption></figure>
+          <figure><img src="images/about-spar.webp" alt="The Spar mascot with both thumbs up on a football pitch, in front of a big Spar screen"><figcaption>Spar</figcaption></figure>
           <figure><img src="images/about-boost.webp" alt="Cece holding two Boost bottles in front of a The Floor Is Yours sign"><figcaption>Boost</figcaption></figure>
           <figure><img src="images/about-abercrombie.webp" alt="Cece on a ladder folding jumpers at Abercrombie"><figcaption>Abercrombie</figcaption></figure>
         </div>
@@ -115,11 +118,12 @@
   <div class="btns">
     <a class="btn dark" href="mailto:celiage6@icloud.com">Send me an email</a>
     <a class="btn" href="https://www.linkedin.com/in/celia-buchanan-0b344717a/" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="cv.pdf" target="_blank" rel="noopener">My CV</a>
+    <a class="btn" href="cv.pdf?v=20261230" target="_blank" rel="noopener">My CV</a>
   </div>
 </div></section>
 
 <footer><div class="wrap"><span>CECE BUCHANAN · BELFAST</span></div></footer>
-<script src="script.js?v=20261217g"></script>
+<script src="script.js?v=20261230"></script>
+<script src="dark.js?v=20261230"></script>
 </body>
 </html>
